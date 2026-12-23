@@ -9,6 +9,8 @@ import pytest
 from custom_components.econet300.common_functions import (
     ecoster_exists,
     ecoster_panel_exists,
+    ecoster_slot_configured,
+    ecoster_thermostats_exist,
     find_heater_mode_param,
     find_merged_param_by_key,
     get_active_alarm,
@@ -431,6 +433,44 @@ class TestEcosterDetection:
     def test_panel_missing_without_room_temperature(self, coordinator_data):
         """A slot without a room temperature holds no ecoSTER panel."""
         assert ecoster_panel_exists(coordinator_data, 1) is False
+
+
+class TestEcosterContactThermostats:
+    """Contact room thermostats in ecoSTER slots (no ecoSTER module, no room temperature)."""
+
+    def test_ecomax850c_fixture(self, load_fixture):
+        """EcoMAX 850C: contact thermostats in slots 1-2, ecoSTER panel in slot 3."""
+        reg = load_fixture("ecoMAX850C", "regParams.json")["curr"]
+        data = {
+            "regParams": reg,
+            "sysParams": load_fixture("ecoMAX850C", "sysParams.json"),
+        }
+
+        assert ecoster_exists(data) is False
+        assert ecoster_thermostats_exist(data) is True
+        assert [n for n in range(1, 9) if ecoster_slot_configured(data, n)] == [1, 2, 3]
+        assert [n for n in range(1, 9) if ecoster_panel_exists(data, n)] == [3]
+
+    @pytest.mark.parametrize(
+        ("reg", "expected"),
+        [
+            ({"ecoSterMode1": 2, "ecoSterSetTemp1": 21.0}, True),
+            ({"ecoSterMode1": 0, "ecoSterSetTemp1": 0.0}, False),
+            ({"ecoSterMode1": 255, "ecoSterSetTemp1": 21.0}, False),
+            ({"ecoSterMode1": 2, "ecoSterSetTemp1": None}, False),
+            ({"ecoSterMode1": 2, "ecoSterSetTemp1": True}, False),
+            ({"ecoSterSetTemp1": 21.0}, False),
+            ({"ecoSterTemp1": 20.5}, True),
+        ],
+    )
+    def test_slot_rules(self, reg, expected):
+        """A slot is configured by a room temperature, or by mode != 255 and set temperature > 0."""
+        assert ecoster_slot_configured({"regParams": reg}, 1) is expected
+
+    @pytest.mark.parametrize("data", [None, {}, {"regParams": None}])
+    def test_no_data(self, data):
+        """No data means no thermostat."""
+        assert ecoster_thermostats_exist(data) is False
 
 
 class TestIsBinaryEnum:

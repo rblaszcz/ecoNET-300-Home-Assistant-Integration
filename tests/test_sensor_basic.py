@@ -570,8 +570,14 @@ ECOSTER_CONNECTED_SLOTS: dict[str, set[int]] = {
     "ecoMAX850R2-X": {1, 2},
     "ecoMAX860D3-HB": {1, 2},
     "ecoMAX860P3-O": {1},
+    "ecoMAX850C": {3},
     "ecoMAX920P1-O": {1},
     "ecoMAX920P1-T": {1},
+}
+
+# Slots with a plain contact room thermostat (no room temperature, set temperature > 0).
+ECOSTER_CONTACT_SLOTS: dict[str, set[int]] = {
+    "ecoMAX850C": {1, 2},
 }
 
 
@@ -627,9 +633,11 @@ class TestEcosterEntityCreation:
         sensors = create_ecoster_sensors(coordinator, Mock())
         binary_sensors = create_ecoster_binary_sensors(coordinator, Mock())
 
+        configured = expected_slots | ECOSTER_CONTACT_SLOTS.get(fixture_name, set())
+
         assert panel_slots == expected_slots
-        assert {e._idx for e in sensors} == expected_slots
-        assert {e._idx for e in binary_sensors} == expected_slots
+        assert {e._idx for e in sensors} == configured
+        assert {e._idx for e in binary_sensors} == configured
 
     @pytest.mark.parametrize(
         ("prefixes", "keys"),
