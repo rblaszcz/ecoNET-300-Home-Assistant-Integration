@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Summer/winter select on ecoMAX 850C picked a mixer circuit switch and was always unavailable**: the 850C cascade controller has a *Praca w LATO* (work in summer) switch for each mixer circuit (parameters 28–33) and the controller-wide *Tryb LATO* (parameter 145, OFF/ON/Auto). The name fallback matched the first *Praca w LATO*, so the select showed circuit 1's switch and would have written to it. The 850C also has no `regParamsData[2049]`, so the select was always unavailable. The select now skips per-circuit switches, prefers a parameter named *Tryb LATO*/*SUMMER mode*, and reads the current value from the parameter itself when `regParamsData[2049]` is missing. The entity keeps its unique ID; its name becomes *Tryb LATO*.
+
 ## [v1.4.1] - 2026-12-11
 
 Bug fixes for ecoSOL controllers, ecoMAX360i H3.0.0 heat pump units and Home Assistant
