@@ -635,6 +635,10 @@ def find_merged_param_by_key(merged_data: dict | None, key: str) -> dict | None:
 _HEATER_MODE_WINTER_TOKENS = {"winter", "zima"}
 _HEATER_MODE_SUMMER_TOKENS = {"summer", "lato"}
 _HEATER_MODE_AUTO_TOKENS = {"auto"}
+# Names of the controller-wide summer/winter mode parameter (preferred match).
+_HEATER_MODE_NAME_PREFIXES = ("tryb lato", "summer mode")
+# Names of per-circuit summer switches that are not the controller-wide mode.
+_HEATER_MODE_CIRCUIT_MARKERS = ("praca w lato", "work in summer", "summer work")
 
 
 def find_heater_mode_param(merged_data: dict | None) -> dict | None:
@@ -648,8 +652,12 @@ def find_heater_mode_param(merged_data: dict | None) -> dict | None:
     1. Parameter whose ``key`` is ``summer_mode``.
     2. Else first editable ``unit == 31`` parameter whose enum values contain
        both a winter token (winter/zima) and a summer token (summer/lato).
-    3. Else first parameter whose ``name`` mentions ``lato`` or ``summer mode``.
-    4. Else None (legacy RM-less modules use the hardcoded fallback).
+    3. Else first parameter whose ``name`` starts with ``tryb lato`` or
+       ``summer mode`` (e.g. ecoMAX 850C "Tryb LATO", number 145).
+    4. Else first parameter whose ``name`` mentions ``lato`` or ``summer mode``.
+       Steps 3-4 skip per-circuit switches such as ecoMAX 850C "Praca w LATO"
+       (numbers 28-33, one per mixer circuit), which are not the global mode.
+    5. Else None (legacy RM-less modules use the hardcoded fallback).
 
     Args:
         merged_data: The ``mergedData`` payload from the coordinator.
@@ -680,10 +688,25 @@ def find_heater_mode_param(merged_data: dict | None) -> dict | None:
         if has_winter and has_summer:
             return param
 
-    for param in parameters.values():
-        if not isinstance(param, dict):
-            continue
-        name = str(param.get("name", "")).lower()
+    named = [
+        (str(param.get("name", "")).lower().strip(), param)
+        for param in parameters.values()
+        if isinstance(param, dict)
+    ]
+    # Per-circuit "work in summer" switches (e.g. ecoMAX 850C "Praca w LATO",
+    # one per mixer circuit) also mention "lato"/"summer" but are not the
+    # controller-wide summer/winter mode, so they must never be picked here.
+    named = [
+        (name, param)
+        for name, param in named
+        if not any(marker in name for marker in _HEATER_MODE_CIRCUIT_MARKERS)
+    ]
+
+    for name, param in named:
+        if name.startswith(_HEATER_MODE_NAME_PREFIXES):
+            return param
+
+    for name, param in named:
         if "lato" in name or "summer mode" in name:
             return param
 

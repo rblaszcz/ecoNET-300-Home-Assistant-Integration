@@ -6,6 +6,7 @@
 ### Fixed
 
 - **Central heating status (`statusCO`) showed boiler modes that were not happening**: `statusCO` was decoded with the ecoNET `Mode{}` table, like `mode`. It is a different value: on two ecoMAX860P3-C boilers (module A `19.33.62.K1`, panel `19.20.76` / `19.10.76`, ecoNET `3.2.3888`) it is `0` while the boiler fires up and burns, and `2` while it burns off, cleans, pauses or is switched off, so a switched-off boiler showed **Fire up** and a burning one **Off**. The fixtures of other controllers report `10`, `16`, `32` and `40`, which are not in the table at all (it looks like a bit field). The sensor now shows the raw code, is a diagnostic entity and is renamed **Central heating status code**. Use **Operation mode** (`mode`) for the boiler state; it matches econet24.com.
+- **Summer/winter select on ecoMAX 850C picked a mixer circuit switch and was always unavailable**: the 850C cascade controller has a *Praca w LATO* (work in summer) switch for each mixer circuit (parameters 28–33) and the controller-wide *Tryb LATO* (parameter 145, OFF/ON/Auto). The name fallback matched the first *Praca w LATO*, so the select showed circuit 1's switch and would have written to it. The 850C also has no `regParamsData[2049]`, so the select was always unavailable. The select now skips per-circuit switches, prefers a parameter named *Tryb LATO*/*SUMMER mode*, and reads the current value from the parameter itself when `regParamsData[2049]` is missing. The entity keeps its unique ID; its name becomes *Tryb LATO*.
 
 ### Breaking changes
 

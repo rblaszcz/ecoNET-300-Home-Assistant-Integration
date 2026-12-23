@@ -196,6 +196,10 @@ class EconetSelect(EconetEntity, SelectEntity):
         data = self.coordinator.data
         reg_params_data = (data or {}).get("regParamsData") or {}
         raw_value = reg_params_data.get(self._state_index)
+        if raw_value is None and self._merged_param is not None:
+            # Some controllers (e.g. ecoMAX 850C) have no regParamsData[2049];
+            # fall back to the parameter's own current value from mergedData.
+            raw_value = self._merged_param.get("value")
         _LOGGER.debug(
             "Heater mode current state (%s): %s", self._state_index, raw_value
         )
