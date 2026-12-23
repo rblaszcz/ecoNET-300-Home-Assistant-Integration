@@ -34,6 +34,7 @@ from .const import (
     INFORMATION_PARAMS_ALTERNATE_IDS,
     INFORMATION_PARAMS_EXPECTED_UNIT,
     INFORMATION_PARAMS_SENSOR_MAP,
+    NUMBER_OF_AVAILABLE_ECOSTERS,
     NUMBER_OF_AVAILABLE_MIXERS,
     SCHEDULE_TYPE_REVERSE_MAP,
     STATIC_REGPARAMS_DATA_IDS,
@@ -482,6 +483,53 @@ def ecoster_panel_exists(coordinator_data: dict | None, ecoster_num: int) -> boo
 
     reg_params = coordinator_data.get("regParams") or {}
     return reg_params.get(f"ecoSterTemp{ecoster_num}") is not None
+
+
+def ecoster_slot_configured(coordinator_data: dict | None, ecoster_num: int) -> bool:
+    """Check if a thermostat is configured in the given ecoSTER slot.
+
+    A slot is configured when it holds an ecoSTER panel (room temperature
+    reported, see ``ecoster_panel_exists``) or a plain contact room thermostat.
+    A contact thermostat reports no room temperature, but its slot has a mode
+    other than 255 and a set temperature above zero, while unused slots report
+    a set temperature of 0 (seen on ecoMAX 850C, module A 1.10.5.P1).
+
+    Args:
+        coordinator_data: Coordinator data dict containing regParams
+        ecoster_num: ecoSTER slot number (1-8)
+
+    Returns:
+        True if the slot holds a panel or a contact thermostat, False otherwise
+
+    """
+    if ecoster_panel_exists(coordinator_data, ecoster_num):
+        return True
+    if not coordinator_data:
+        return False
+
+    reg_params = coordinator_data.get("regParams") or {}
+    mode = reg_params.get(f"ecoSterMode{ecoster_num}")
+    set_temp = reg_params.get(f"ecoSterSetTemp{ecoster_num}")
+    if mode is None or mode == 255 or isinstance(set_temp, bool):
+        return False
+    try:
+        return float(set_temp) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def ecoster_thermostats_exist(coordinator_data: dict | None) -> bool:
+    """Check if ecoSTER panels or contact thermostats are configured.
+
+    Contact thermostats work without an ecoSTER module, so moduleEcoSTERSoftVer
+    is null on such controllers.
+    """
+    if ecoster_exists(coordinator_data):
+        return True
+    return any(
+        ecoster_slot_configured(coordinator_data, num)
+        for num in range(1, NUMBER_OF_AVAILABLE_ECOSTERS + 1)
+    )
 
 
 def is_ecoster_related(param: dict) -> bool:

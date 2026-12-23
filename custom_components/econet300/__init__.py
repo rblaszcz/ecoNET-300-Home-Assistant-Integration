@@ -28,7 +28,7 @@ from .common import AuthError, EconetDataCoordinator
 from .common_functions import (
     decode_ecomax_schedule_day,
     decode_ecomax_schedule_metadata,
-    ecoster_panel_exists,
+    ecoster_slot_configured,
     summarize_schedule_slots,
 )
 from .const import (
@@ -394,7 +394,7 @@ async def async_remove_config_entry_device(
     for ecoster_num in range(1, NUMBER_OF_AVAILABLE_ECOSTERS + 1):
         identifier = ecoster_device_identifier(uid, ecoster_num)
         if (DOMAIN, identifier) in device_entry.identifiers:
-            return not ecoster_panel_exists(coordinator_data, ecoster_num)
+            return not ecoster_slot_configured(coordinator_data, ecoster_num)
 
     return False
 

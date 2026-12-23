@@ -47,8 +47,8 @@ from .api import Econet300Api
 from .common import EconetDataCoordinator
 from .common_functions import (
     camel_to_snake,
-    ecoster_exists,
-    ecoster_panel_exists,
+    ecoster_slot_configured,
+    ecoster_thermostats_exist,
     get_latest_alarm,
     is_ecomax360i_controller,
     is_ecosol_controller,
@@ -1280,14 +1280,16 @@ def create_ecoster_sensors(coordinator: EconetDataCoordinator, api: Econet300Api
         _LOGGER.info("Coordinator data is None, no ecoSTER sensors will be created")
         return entities
 
-    if not ecoster_exists(coordinator.data):
-        _LOGGER.info("moduleEcoSTERSoftVer is None, no ecoSTER sensors will be created")
+    if not ecoster_thermostats_exist(coordinator.data):
+        _LOGGER.info(
+            "No ecoSTER panel or contact thermostat, no ecoSTER sensors will be created"
+        )
         return entities
 
     reg_params = coordinator.data.get("regParams") or {}
 
     for thermostat_idx in range(1, NUMBER_OF_AVAILABLE_ECOSTERS + 1):
-        if not ecoster_panel_exists(coordinator.data, thermostat_idx):
+        if not ecoster_slot_configured(coordinator.data, thermostat_idx):
             continue
         for prefix in ECOSTER_SENSOR_KEY_PREFIXES:
             key = f"{prefix}{thermostat_idx}"
