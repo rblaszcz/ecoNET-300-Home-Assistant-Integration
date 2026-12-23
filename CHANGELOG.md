@@ -3,6 +3,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Central heating status (`statusCO`) showed boiler modes that were not happening**: `statusCO` was decoded with the ecoNET `Mode{}` table, like `mode`. It is a different value: on two ecoMAX860P3-C boilers (module A `19.33.62.K1`, panel `19.20.76` / `19.10.76`, ecoNET `3.2.3888`) it is `0` while the boiler fires up and burns, and `2` while it burns off, cleans, pauses or is switched off, so a switched-off boiler showed **Fire up** and a burning one **Off**. The fixtures of other controllers report `10`, `16`, `32` and `40`, which are not in the table at all (it looks like a bit field). The sensor now shows the raw code, is a diagnostic entity and is renamed **Central heating status code**. Use **Operation mode** (`mode`) for the boiler state; it matches econet24.com.
+
+### Breaking changes
+
+- **Central heating status code** (`statusCO`) is now a number (for example `0`, `2`, `32`) instead of a text state such as `fire_up`. Automations or dashboards that compared it to mode names must use **Operation mode** (`mode`) instead.
+
 ## [v1.4.1] - 2026-12-11
 
 Bug fixes for ecoSOL controllers, ecoMAX360i H3.0.0 heat pump units and Home Assistant

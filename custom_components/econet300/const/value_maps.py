@@ -46,7 +46,8 @@ SENSOR_STATUS_CO_MAPPING: dict[int, str] = {
     26: "safe",  # modeSafe - SAFE MODE
 }
 
-# Official ecoNET Mode{} table (cloud JS). mode, transmission, and statusCO share it.
+# Official ecoNET Mode{} table (cloud JS). mode and transmission share it.
+# statusCO does NOT use it: it is a separate status code (see processors.py).
 SENSOR_MODE_MAPPING: dict[int, str] = SENSOR_STATUS_CO_MAPPING
 OPERATION_MODE_NAMES: dict[int, str] = SENSOR_STATUS_CO_MAPPING
 
@@ -79,7 +80,6 @@ SENSOR_WATER_PUMP_RUNNING_MAPPING: dict[int, str] = {
 SENSOR_ENUM_OPTIONS: dict[str, list[str]] = {
     "mode": [*SENSOR_STATUS_CO_MAPPING.values(), _STATE_UNKNOWN],
     "transmission": [*SENSOR_STATUS_CO_MAPPING.values(), _STATE_UNKNOWN],
-    "statusCO": [*SENSOR_STATUS_CO_MAPPING.values(), _STATE_UNKNOWN],
     # ecoMAX360i enum options
     "flapValveStates": [*SENSOR_FLAP_VALVE_STATES_MAPPING.values(), _STATE_UNKNOWN],
     "HeatDemanded": [*SENSOR_HEAT_DEMANDED_MAPPING.values(), _STATE_UNKNOWN],

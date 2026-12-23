@@ -9,7 +9,6 @@ from .value_maps import (
     SENSOR_HEAT_DEMANDED_MAPPING,
     SENSOR_LAMBDA_STATUS_MAPPING,
     SENSOR_MODE_MAPPING,
-    SENSOR_STATUS_CO_MAPPING,
     SENSOR_STATUS_CWU_MAPPING,
     SENSOR_THERMOSTAT_MAPPING,
     SENSOR_WATER_PUMP_RUNNING_MAPPING,
@@ -66,6 +65,16 @@ def _numeric_div10_or_none(value: Any) -> float | None:
     return None if numeric is None else numeric / 10
 
 
+def _int_or_none(value: Any) -> int | None:
+    """Return an integer status code, or None when the controller does not report one."""
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def _numeric_or_none(value: Any) -> float | None:
     """Return a numeric sensor value, or None when the controller reports a state."""
     if isinstance(value, bool) or value is None:
@@ -95,7 +104,9 @@ ENTITY_VALUE_PROCESSOR = {
     "mode": lambda x: SENSOR_MODE_MAPPING.get(x, _STATE_UNKNOWN),
     "lambdaStatus": lambda x: SENSOR_LAMBDA_STATUS_MAPPING.get(x, _STATE_UNKNOWN),
     "statusCWU": lambda x: SENSOR_STATUS_CWU_MAPPING.get(x, _STATE_UNKNOWN),
-    "statusCO": lambda x: SENSOR_STATUS_CO_MAPPING.get(x, _STATE_UNKNOWN),
+    # statusCO is not a Mode{} value (observed 0, 1, 2, 10, 16, 32, 40 — looks like a bit field),
+    # so expose the raw code instead of decoding it with the boiler mode table.
+    "statusCO": _int_or_none,
     "thermostat": lambda x: SENSOR_THERMOSTAT_MAPPING.get(x, _STATE_UNKNOWN),
     "transmission": lambda x: SENSOR_MODE_MAPPING.get(x, _STATE_UNKNOWN),
     "PHNXreg2045": _numeric_div10_or_none,

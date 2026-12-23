@@ -31,7 +31,6 @@ ENTITY_SENSOR_DEVICE_CLASS_MAP: dict[str, _SensorDeviceClass | None] = {
     "mixerSetTemp": _SensorDeviceClass.TEMPERATURE,
     "tempBack": _SensorDeviceClass.TEMPERATURE,
     "tempCWU": _SensorDeviceClass.TEMPERATURE,
-    "statusCO": _SensorDeviceClass.ENUM,
     "statusCWU": None,
     "tempUpperBuffer": _SensorDeviceClass.TEMPERATURE,
     "tempLowerBuffer": _SensorDeviceClass.TEMPERATURE,

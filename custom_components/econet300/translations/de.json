@@ -636,37 +636,7 @@
         "name": "Brennstofferkennung: Sauerstoff"
       },
       "status_co": {
-        "name": "Heizungsstatus",
-        "state": {
-          "off": "Aus",
-          "stop": "Stopp",
-          "fire_up": "Anfeuern",
-          "operation": "Betrieb",
-          "supervision": "Überwachung",
-          "paused": "Pausiert",
-          "cleaning": "Reinigung",
-          "burning_off": "Ausbrennen",
-          "alarm": "Alarm",
-          "manual": "Manuell",
-          "unsealing": "Entsiegeln",
-          "other": "Sonstiges",
-          "stabilization": "Stabilisierung",
-          "purge": "Spülung",
-          "check_flame": "Flammenprüfung",
-          "flame_losing": "Flamme erloschen",
-          "prevention": "Vorbeugung",
-          "work_grate": "Rost in Betrieb",
-          "supervision_grate": "Rostüberwachung",
-          "calibration": "Kalibrierung",
-          "maintain": "Halten",
-          "afterburning": "Nachverbrennung",
-          "chimney_sweep": "Schornsteinfeger",
-          "heating": "Heizen",
-          "open_door": "Tür offen",
-          "cooling": "Kühlen",
-          "safe": "Sicher",
-          "unknown": "Unbekannt"
-        }
+        "name": "Heizungsstatus"
       },
       "work_at100": {
         "name": "Betrieb bei 100 %"

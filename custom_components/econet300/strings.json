@@ -636,37 +636,7 @@
         "name": "Fuel detection: oxygen"
       },
       "status_co": {
-        "name": "Central heating status",
-        "state": {
-          "off": "Off",
-          "stop": "Stop",
-          "fire_up": "Fire up",
-          "operation": "Operation",
-          "supervision": "Supervision",
-          "paused": "Paused",
-          "cleaning": "Cleaning",
-          "burning_off": "Burning off",
-          "alarm": "Alarm",
-          "manual": "Manual",
-          "unsealing": "Unsealing",
-          "other": "Other",
-          "stabilization": "Stabilization",
-          "purge": "Purge",
-          "check_flame": "Check flame",
-          "flame_losing": "Flame extinguished",
-          "prevention": "Prevention",
-          "work_grate": "Work grate",
-          "supervision_grate": "Supervision grate",
-          "calibration": "Calibration",
-          "maintain": "Maintain",
-          "afterburning": "Afterburning",
-          "chimney_sweep": "Chimney-sweep",
-          "heating": "Heating",
-          "open_door": "Open door",
-          "cooling": "Cooling",
-          "safe": "Safe",
-          "unknown": "Unknown"
-        }
+        "name": "Central heating status code"
       },
       "work_at100": {
         "name": "Work at 100%"

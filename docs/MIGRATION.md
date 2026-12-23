@@ -187,6 +187,15 @@ appear on each connected *ecoSTER N* device automatically; no action is needed.
 
 ---
 
+## Upgrading to the next release — central heating status code
+
+The **Central heating status** sensor (`statusCO`) was decoded with the boiler
+`Mode{}` table and showed modes that were not happening (for example *Fire up*
+for a switched-off ecoMAX860P3-C). It is now **Central heating status code**, a
+diagnostic sensor with the raw number. Entity IDs do not change. Automations or
+dashboards that compared it to mode names such as `fire_up` should use
+**Operation mode** (`mode`) instead.
+
 ## Upgrading from v1.3.2 to v1.3.3 — mode / transmission state names
 
 No config migration is required, and entity IDs do not change. The `mode` and

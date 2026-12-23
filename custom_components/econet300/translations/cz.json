@@ -397,20 +397,7 @@
         "name": "Lambda úroveň"
       },
       "status_co": {
-        "name": "Status ústředního topení",
-        "state": {
-          "off": "Vypnuto",
-          "pause": "Pauza",
-          "reload": "Přenačtení",
-          "fire": "Oheň",
-          "alert": "Upozornění",
-          "test_tube": "Testovací trubice",
-          "stop_circle": "Zastavení",
-          "gauge": "Měřič",
-          "help_circle": "Nápověda",
-          "error": "Chyba",
-          "maintenance": "Údržba"
-        }
+        "name": "Status ústředního topení"
       },
       "work_at100": {
         "name": "Práce na 100%"

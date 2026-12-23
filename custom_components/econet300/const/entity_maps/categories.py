@@ -4,6 +4,7 @@ from homeassistant.const import EntityCategory as _EntityCategory
 
 ENTITY_CATEGORY = {
     "signal": _EntityCategory.DIAGNOSTIC,
+    "statusCO": _EntityCategory.DIAGNOSTIC,
     "quality": _EntityCategory.DIAGNOSTIC,
     "softVer": _EntityCategory.DIAGNOSTIC,
     "moduleASoftVer": _EntityCategory.DIAGNOSTIC,
