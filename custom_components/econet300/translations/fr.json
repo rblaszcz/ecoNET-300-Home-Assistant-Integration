@@ -388,20 +388,7 @@
         "name": "Sonde Lambda O2"
       },
       "status_co": {
-        "name": "Status chauffage central",
-        "state": {
-          "off": "Arrêté",
-          "pause": "Pause",
-          "reload": "Rechargement",
-          "fire": "Feu",
-          "alert": "Alerte",
-          "test_tube": "Tube d'essai",
-          "stop_circle": "Arrêt",
-          "gauge": "Jauge",
-          "help_circle": "Aide",
-          "error": "Erreur",
-          "maintenance": "Maintenance"
-        }
+        "name": "Status chauffage central"
       },
       "work_at100": {
         "name": "Fonctionnement à 100%"

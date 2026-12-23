@@ -65,7 +65,7 @@ These sensors are retrieved from the `../econet/regParams` and `../econet/sysPar
 | `tempCO`        | Heating temperature        | `../econet/regParams` |
 | `tempCOSet`     | Heating target temperature | `../econet/regParams` |
 | `tempBack`      | Return temperature         | `../econet/regParams` |
-| `statusCO`      | Central heating status     | `../econet/regParams` |
+| `statusCO`      | Central heating status code (raw, diagnostic) | `../econet/regParams` |
 
 ### Hot Water (CWU)
 

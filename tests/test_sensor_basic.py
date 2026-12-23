@@ -135,15 +135,12 @@ class TestEconetSensorBasic:
     def test_mode_reuses_official_status_co_mapping(self) -> None:
         """Mode and transmission reuse SENSOR_STATUS_CO_MAPPING (ecoNET Mode{} / #247)."""
         mode_proc = ENTITY_VALUE_PROCESSOR["mode"]
-        status_proc = ENTITY_VALUE_PROCESSOR["statusCO"]
         transmission_proc = ENTITY_VALUE_PROCESSOR["transmission"]
 
         assert SENSOR_MODE_MAPPING is SENSOR_STATUS_CO_MAPPING
         assert mode_proc(1) == "stop"
         assert mode_proc(2) == "fire_up"
         assert mode_proc(6) == "cleaning"
-        assert mode_proc(1) == status_proc(1)
-        assert mode_proc(6) == status_proc(6)
         assert transmission_proc(1) == "stop"
         assert transmission_proc(6) == "cleaning"
 

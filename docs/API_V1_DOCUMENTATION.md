@@ -546,8 +546,10 @@ The boiler operation mode is reported via the `mode` and `transmission` paramete
 
 #### Complete Operation Mode Mapping Table
 
-`mode`, `transmission`, and `statusCO` share `SENSOR_STATUS_CO_MAPPING` in
+`mode` and `transmission` share `SENSOR_STATUS_CO_MAPPING` in
 `custom_components/econet300/const/value_maps.py` (official ecoNET cloud `Mode{}`).
+`statusCO` is a different value (observed `0`, `1`, `2`, `10`, `16`, `32`, `40`) and is
+exposed as a raw code, not decoded with this table.
 
 | Value | HA State            | Display (EN)       | Display (PL)          | Cloud Key              |
 | :---: | :------------------ | :----------------- | :-------------------- | :--------------------- |
